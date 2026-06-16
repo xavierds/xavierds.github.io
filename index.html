@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rural Land Inheritance: England vs. Japan vs. France</title>
+<meta name="description" content="A comparison of how the inheritance of rural and agricultural land works in England &amp; Wales, Japan, and France — forced heirship, farm-succession rules, and tax reliefs.">
+<style>
+  :root{
+    --ink:#1d2025; --muted:#5c6470; --line:#e4e7ec; --bg:#fbfaf7; --card:#ffffff;
+    --eng:#1f6feb; --jpn:#c0392b; --fra:#2f6f4f; --accent:#6b4f2a;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--eng)}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+  header.hero{
+    background:linear-gradient(160deg,#23303a 0%, #2c2620 100%);
+    color:#f4f1ea; padding:64px 0 56px;
+  }
+  header.hero .wrap{max-width:var(--maxw)}
+  .kicker{letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; color:#cdbfa6; margin:0 0 14px}
+  h1{font-size:clamp(1.9rem,4.4vw,3rem); line-height:1.12; margin:0 0 16px; font-weight:700}
+  .lede{font-size:1.12rem; max-width:62ch; color:#ded8cc; margin:0}
+  .flags{display:flex; gap:10px; margin:26px 0 0; flex-wrap:wrap}
+  .flag{display:inline-flex; align-items:center; gap:9px; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16); padding:7px 13px; border-radius:999px; font-size:.9rem}
+  .dot{width:11px; height:11px; border-radius:50%}
+  .d-eng{background:var(--eng)} .d-jpn{background:var(--jpn)} .d-fra{background:var(--fra)}
+
+  main{padding:48px 0 16px}
+  section{margin:0 0 52px}
+  h2{font-size:1.5rem; margin:0 0 6px; letter-spacing:-.01em}
+  h2 .num{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.5ch}
+  .section-sub{color:var(--muted); margin:0 0 22px}
+
+  /* TL;DR cards */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 20px 22px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card.eng{border-top:4px solid var(--eng)}
+  .card.jpn{border-top:4px solid var(--jpn)}
+  .card.fra{border-top:4px solid var(--fra)}
+  .card h3{margin:6px 0 4px; font-size:1.18rem}
+  .card .tag{font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700}
+  .card.eng .tag{color:var(--eng)} .card.jpn .tag{color:var(--jpn)} .card.fra .tag{color:var(--fra)}
+  .card p{margin:.5rem 0 0; font-size:.95rem; color:#3b414b}
+  .card .stance{font-weight:600; color:var(--ink)}
+
+  /* comparison table */
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; min-width:720px; font-size:.93rem}
+  th,td{text-align:left; padding:13px 16px; vertical-align:top; border-bottom:1px solid var(--line)}
+  thead th{position:sticky; top:0; background:#f3efe7; font-size:.78rem; letter-spacing:.05em;
+    text-transform:uppercase; color:#4a4434}
+  tbody th{font-weight:600; color:var(--ink); width:200px; background:#faf8f3}
+  tbody tr:last-child td, tbody tr:last-child th{border-bottom:none}
+  .col-eng{border-left:3px solid rgba(31,111,235,.25)}
+  .col-jpn{border-left:3px solid rgba(192,57,43,.25)}
+  .col-fra{border-left:3px solid rgba(47,111,79,.25)}
+
+  /* country deep dives */
+  .deep{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 26px 10px; margin-bottom:22px}
+  .deep.eng{border-left:5px solid var(--eng)}
+  .deep.jpn{border-left:5px solid var(--jpn)}
+  .deep.fra{border-left:5px solid var(--fra)}
+  .deep h3{margin:0 0 2px; font-size:1.3rem}
+  .deep .where{color:var(--muted); font-size:.9rem; margin:0 0 16px}
+  .deep h4{margin:18px 0 4px; font-size:1rem}
+  .deep ul{margin:.3rem 0 1rem; padding-left:1.15rem}
+  .deep li{margin:.32rem 0}
+  .pill{display:inline-block; font-size:.74rem; font-weight:700; padding:3px 9px; border-radius:999px; margin:0 0 6px}
+  .pill.free{background:#e7f0ff; color:#1a4fb0}
+  .pill.forced{background:#fdeceb; color:#a52a1e}
+
+  .note{background:#fff8e8; border:1px solid #f0e2bd; border-radius:12px; padding:16px 18px; font-size:.92rem; color:#5b5026}
+  .note strong{color:#3f3717}
+
+  footer{border-top:1px solid var(--line); padding:30px 0 60px; color:var(--muted); font-size:.88rem}
+  footer h4{color:var(--ink); margin:0 0 8px; font-size:.95rem}
+  footer ol{margin:0; padding-left:1.3rem}
+  footer li{margin:.25rem 0; word-break:break-word}
+  .disclaimer{background:#f4f2ec; border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:0 0 28px; font-size:.86rem; color:var(--muted)}
+
+  @media (max-width:760px){
+    .cards{grid-template-columns:1fr}
+    tbody th{width:140px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">A comparative law note · Updated June 2026</p>
+    <h1>Who inherits the farm?</h1>
+    <p class="lede">How the inheritance of <strong>rural and agricultural land</strong> works in three very
+      different legal traditions — the testamentary freedom of England&nbsp;&amp;&nbsp;Wales, the post-war
+      equal-shares system of Japan, and the forced-heirship code of France — and the special rules each one
+      bolts on to keep farms intact.</p>
+    <div class="flags">
+      <span class="flag"><span class="dot d-eng"></span>England &amp; Wales · Common law</span>
+      <span class="flag"><span class="dot d-jpn"></span>Japan · Civil Code</span>
+      <span class="flag"><span class="dot d-fra"></span>France · Napoleonic Code</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="disclaimer">
+    <strong>Not legal advice.</strong> This is a general, educational comparison of how three legal systems
+    treat the inheritance of rural land. Rules change and turn on individual facts — consult a qualified
+    solicitor, <em>shihō-shoshi</em>/lawyer, or <em>notaire</em> before acting. Sources are listed at the foot of the page.
+  </div>
+
+  <!-- TL;DR -->
+  <section id="tldr">
+    <h2><span class="num">1</span>The short version</h2>
+    <p class="section-sub">The core difference is how much freedom an owner has to decide who gets the land.</p>
+    <div class="cards">
+      <div class="card eng">
+        <span class="tag">England &amp; Wales</span>
+        <h3>Total freedom, taxed</h3>
+        <p class="stance">You can leave farmland to whomever you like.</p>
+        <p>No forced heirship. A will can give the whole estate to one child, a charity, or a stranger. The
+          real battleground is <strong>inheritance tax</strong> and, for tenanted land, statutory
+          <strong>succession to the tenancy</strong>.</p>
+      </div>
+      <div class="card jpn">
+        <span class="tag">Japan</span>
+        <h3>Equal shares by default</h3>
+        <p class="stance">Children share equally; a reserved portion can't be cut out.</p>
+        <p>Statutory shares plus a guaranteed <em>iryūbun</em>. Equal division since 1947 has badly
+          <strong>fragmented farmland</strong>, leaving millions of plots unregistered or owner-unknown.</p>
+      </div>
+      <div class="card fra">
+        <span class="tag">France</span>
+        <h3>Children are protected heirs</h3>
+        <p class="stance">A fixed reserved share <em>must</em> go to the children.</p>
+        <p>Forced heirship (<em>réserve héréditaire</em>). To stop farms being split, one heir can claim
+          the whole <strong>exploitation</strong> and pay the others off (<em>attribution préférentielle</em>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section id="compare">
+    <h2><span class="num">2</span>Side by side</h2>
+    <p class="section-sub">The same questions, answered for each jurisdiction.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">&nbsp;</th>
+            <th scope="col" class="col-eng">England &amp; Wales</th>
+            <th scope="col" class="col-jpn">Japan</th>
+            <th scope="col" class="col-fra">France</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Legal tradition</th>
+            <td class="col-eng">Common law</td>
+            <td class="col-jpn">Civil law (Civil Code, 1896/1947)</td>
+            <td class="col-fra">Civil law (Code civil, 1804)</td>
+          </tr>
+          <tr>
+            <th scope="row">Can you disinherit your children?</th>
+            <td class="col-eng"><strong>Yes</strong> — full testamentary freedom</td>
+            <td class="col-jpn"><strong>Largely no</strong> — protected by <em>iryūbun</em></td>
+            <td class="col-fra"><strong>No</strong> — <em>réserve héréditaire</em></td>
+          </tr>
+          <tr>
+            <th scope="row">Default split among children</th>
+            <td class="col-eng">Whatever the will says; equal only on intestacy</td>
+            <td class="col-jpn">Equal shares</td>
+            <td class="col-fra">Equal shares</td>
+          </tr>
+          <tr>
+            <th scope="row">Protected / reserved share</th>
+            <td class="col-eng">None, but courts can order "reasonable provision" (1975 Act)</td>
+            <td class="col-jpn"><em>Iryūbun</em>: generally ½ of the statutory share</td>
+            <td class="col-fra"><em>Réserve</em>: ½ (1 child), ⅔ (2), ¾ (3+)</td>
+          </tr>
+          <tr>
+            <th scope="row">Keeping the farm in one piece</th>
+            <td class="col-eng">By drafting — trusts, partnerships, leaving it to one heir</td>
+            <td class="col-jpn">Hard: equal shares drive fragmentation; farmland banks try to re-consolidate</td>
+            <td class="col-fra"><em>Attribution préférentielle</em> — one working heir takes it, pays a <em>soulte</em></td>
+          </tr>
+          <tr>
+            <th scope="row">Special rule for <em>tenant</em> farmers</th>
+            <td class="col-eng">Statutory succession to AHA 1986 tenancies (eligible + suitable relative)</td>
+            <td class="col-jpn">Agricultural Land Act controls who may acquire/farm land</td>
+            <td class="col-fra">Rural lease (<em>bail rural</em>) can pass to heirs who farm</td>
+          </tr>
+          <tr>
+            <th scope="row">Headline inheritance-tax relief for farmland</th>
+            <td class="col-eng">Agricultural Property Relief — 100% up to £2.5m, 50% above (from Apr 2026)</td>
+            <td class="col-jpn">Deferral/relief for heirs who continue farming the land</td>
+            <td class="col-fra">75% exemption for land on a long-term lease &amp; GFA shares</td>
+          </tr>
+          <tr>
+            <th scope="row">Distinctive headache</th>
+            <td class="col-eng">Tax bills forcing sales of family farms</td>
+            <td class="col-jpn">Owner-unknown &amp; abandoned farmland (~20% unregistered)</td>
+            <td class="col-fra">Co-ownership deadlock (<em>indivision</em>) &amp; SAFER pre-emption</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DEEP DIVES -->
+  <section id="detail">
+    <h2><span class="num">3</span>Each system in detail</h2>
+    <p class="section-sub">What actually happens when a rural landowner dies.</p>
+
+    <div class="deep eng">
+      <h3>England &amp; Wales</h3>
+      <p class="where">Common law · testamentary freedom</p>
+      <span class="pill free">Freedom of disposition</span>
+
+      <h4>The starting point: you decide</h4>
+      <ul>
+        <li>There is <strong>no forced heirship</strong>. A landowner can leave the entire farm to a single
+          child, skip the others entirely, or give it to a neighbour or charity. Primogeniture stopped being
+          the legal default in 1925; today an intestacy is divided by statutory rules, but a valid will overrides them.</li>
+        <li>The main check is the <strong>Inheritance (Provision for Family and Dependants) Act 1975</strong>:
+          a spouse, child, or dependant who is left without "reasonable financial provision" can ask a court to
+          rewrite the distribution. It is discretionary, not an automatic reserved share.</li>
+      </ul>
+
+      <h4>Tenanted farms: succession to the tenancy</h4>
+      <ul>
+        <li>For older tenancies under the <strong>Agricultural Holdings Act 1986</strong>, a close relative can
+          claim to <strong>succeed to the tenancy</strong> on the tenant's death (up to two successions). They must be
+          <strong>"eligible"</strong> (the holding was their principal livelihood for 5 of the last 7 years) and
+          <strong>"suitable"</strong> (training, skills, finances). From 1 September 2024 the old "commercial unit"
+          and "commercial" tests were dropped, refocusing on whether a prudent landlord would shortlist them.</li>
+        <li>Newer lettings are usually <strong>Farm Business Tenancies</strong> (Agricultural Tenancies Act 1995),
+          which carry <strong>no statutory succession</strong> at all — the land simply returns to the landlord.</li>
+      </ul>
+
+      <h4>The tax twist</h4>
+      <ul>
+        <li><strong>Agricultural Property Relief (APR)</strong> long gave 100% relief from inheritance tax on the
+          agricultural value of qualifying land and farmhouses. From <strong>6 April 2026</strong> that 100% relief
+          is <strong>capped</strong>: 100% on the first £1m of combined agricultural + business property — raised to
+          <strong>£2.5m per estate</strong> in the December 2025 update — and <strong>50% above</strong>, with the
+          allowance transferable between spouses. The change has driven fears that heirs may have to sell land to pay the tax.</li>
+      </ul>
+    </div>
+
+    <div class="deep jpn">
+      <h3>Japan</h3>
+      <p class="where">Civil Code · statutory equal shares</p>
+      <span class="pill forced">Reserved portion (iryūbun)</span>
+
+      <h4>From the eldest son to equal shares</h4>
+      <ul>
+        <li>Before 1947, the <em>ie</em> (household) system gave the entire estate to a single heir, usually the
+          <strong>eldest son</strong>, keeping farms whole. The post-war Civil Code <strong>abolished</strong> this and
+          imposed <strong>equal inheritance</strong> among children.</li>
+        <li>Heirs take by <strong>statutory shares</strong>: with a spouse and children, the spouse gets ½ and the children
+          share the other ½ equally. A <strong>reserved portion (<em>iryūbun</em>)</strong> — generally half of the statutory
+          share — protects the spouse, children and lineal ascendants and, since the 2019 reform, is enforced as a
+          <strong>money claim</strong> rather than a slice of the land itself.</li>
+      </ul>
+
+      <h4>Why this hurts rural land</h4>
+      <ul>
+        <li>Equal division of already-small plots has driven decades of <strong>fragmentation</strong> — a single farmer
+          may work dozens of scattered parcels — and, with rural depopulation, widespread <strong>abandonment</strong>.</li>
+        <li>Heirs often never bothered to register inherited farmland, so roughly <strong>20% of agricultural land</strong>
+          sits under the names of dead owners ("owner-unknown land"), paralysing sales and consolidation.</li>
+      </ul>
+
+      <h4>The state pushes back</h4>
+      <ul>
+        <li>The <strong>Agricultural Land Act</strong> restricts who may acquire and must actually farm rural land.</li>
+        <li><strong>Farmland banks</strong> (intermediary management institutions) rent in fragmented plots and re-let them
+          consolidated to active farmers.</li>
+        <li>Since <strong>April 2024</strong>, registering inherited real estate is <strong>mandatory</strong> within three
+          years of learning of the inheritance, with fines up to ¥100,000 — aimed squarely at the owner-unknown-land problem.</li>
+      </ul>
+    </div>
+
+    <div class="deep fra">
+      <h3>France</h3>
+      <p class="where">Code civil · forced heirship</p>
+      <span class="pill forced">Réserve héréditaire</span>
+
+      <h4>Children come first, by law</h4>
+      <ul>
+        <li>A fixed <strong>reserved share (<em>réserve héréditaire</em>)</strong> must go to the children:
+          <strong>½</strong> of the estate with one child, <strong>⅔</strong> with two, <strong>¾</strong> with three or
+          more, split equally. Only the remaining <strong>quotité disponible</strong> can be freely willed away. Lifetime
+          gifts can be <strong>clawed back</strong> if they eat into the reserve, and a 2021 law lets heirs claim
+          compensation from French-situated assets where a foreign law would deny them their reserve.</li>
+      </ul>
+
+      <h4>Stopping the farm from being split</h4>
+      <ul>
+        <li>Equal shares would shatter a farm, so the Code allows <strong><em>attribution préférentielle</em></strong>: an
+          heir who actually works the holding can be allotted the <strong>entire exploitation</strong>, compensating the
+          co-heirs with a cash balancing payment (<em>soulte</em>), sometimes payable as an annuity.</li>
+        <li>Until that is settled, heirs hold the estate in <strong><em>indivision</em></strong> (forced co-ownership), which
+          can deadlock decisions about the land.</li>
+      </ul>
+
+      <h4>Tools and constraints unique to French farmland</h4>
+      <ul>
+        <li><strong>SAFER</strong> agencies hold a <strong>right of pre-emption</strong> over agricultural land sales,
+          steering who ends up farming.</li>
+        <li>The <strong><em>contrôle des structures</em></strong> regime requires authorisation to farm above certain sizes.</li>
+        <li>Families often place land in a <strong>Groupement Foncier Agricole (GFA)</strong> and let it on a
+          <strong>long-term rural lease</strong>, which unlocks a <strong>75% exemption</strong> from gift/inheritance duties
+          (thresholds raised by the 2025 Finance Act — up to €600,000 if held 5 years, far more if held 18).</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <strong>The big picture.</strong> All three systems worry about the same thing — keeping productive farms
+      intact across generations — but start from opposite premises. England trusts the owner's <em>will</em> and
+      polices the outcome through <em>tax</em>; Japan and France <em>mandate</em> shares for the children and then add
+      special machinery (succession tenancies, <em>attribution préférentielle</em>, farmland banks, tax reliefs) to
+      undo the fragmentation that equal shares would otherwise cause.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>Selected sources</h4>
+    <ol>
+      <li>Connexion France — <a href="https://www.connexionfrance.com/practical/what-is-french-forced-heirship-inheritance-rule-and-does-it-affect-me/759070">French forced heirship rules explained</a></li>
+      <li>web-agri.fr — <a href="https://www.web-agri.fr/juridique/article/829462/l-attribution-preferentielle-de-l-exploitation">L'attribution préférentielle de l'exploitation</a></li>
+      <li>Ruranot — <a href="https://ruranot.fr/blog/fiscalite-de-la-transmission-des-biens-ruraux-a-titre-gratuit/">Fiscalité de la transmission des biens ruraux</a>; LF 2025 update via <a href="https://notaires2normandie.com/nos-actus/lf-2025-le-dispositif-dexoneration-partielle-de-dmtg-sur-biens-ruraux-est-renforce">Notaires 2 Normandie</a></li>
+      <li>Lexology — <a href="https://www.lexology.com/library/detail.aspx?g=f6b1994c-b5e6-4da7-b4b6-12360fb7160b">Snapshot: succession law in England &amp; Wales</a></li>
+      <li>Farmers Weekly — <a href="https://www.fwi.co.uk/business/business-management/tenancies-rents/changes-to-farm-tenancy-succession-what-you-need-to-know">Changes to farm tenancy succession (AHA 1986)</a></li>
+      <li>House of Commons Library — <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10181/">Changes to agricultural and business property reliefs for inheritance tax</a></li>
+      <li>Lexology — <a href="https://www.lexology.com/library/detail.aspx?g=928a522f-6553-4f97-8408-a33163fd5874">Snapshot: succession law in Japan</a></li>
+      <li>Ministry of Justice (Japan) — <a href="https://www.moj.go.jp/EN/MINJI/m_minji07_00004.html">Mandatory inheritance registration (from 2024.4.1)</a></li>
+      <li>The Tokyo Foundation — <a href="https://www.tokyofoundation.org/research/detail.php?id=698">Tackling the abandoned-land crisis</a></li>
+    </ol>
+    <p style="margin-top:18px">© 2026 · Built as a comparative-law explainer. General information only — not legal advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
